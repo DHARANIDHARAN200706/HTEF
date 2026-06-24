@@ -4,9 +4,12 @@ import { Link } from 'react-router-dom';
 const Navbar = () => {
   return (
     <nav className="navbar">
-      <div className="flex items-center gap-2">
-        <div style={{ width: '24px', height: '24px', background: 'var(--color-primary)', borderRadius: '50%' }}></div>
-        <span style={{ fontWeight: '800', fontSize: '1.2rem', color: 'var(--color-primary)' }}>HTEF</span>
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <div style={{ width: '24px', height: '24px', background: 'var(--color-primary)', borderRadius: '50%' }}></div>
+          <span style={{ fontWeight: '800', fontSize: '1.2rem', color: 'var(--color-primary)' }}>HTEF</span>
+        </div>
+        <Link to="/donate" className="btn" style={{ padding: '0.4rem 1rem', fontSize: '0.85rem' }}>Donate Now</Link>
       </div>
       
       <div className="nav-links">
@@ -17,8 +20,6 @@ const Navbar = () => {
       </div>
       
       <div className="flex items-center gap-4">
-        <button className="btn btn-outline" style={{ padding: '0.6rem 1.5rem' }}>Login</button>
-        <Link to="/donate" className="btn" style={{ padding: '0.6rem 1.5rem' }}>Donate Now</Link>
       </div>
     </nav>
   );

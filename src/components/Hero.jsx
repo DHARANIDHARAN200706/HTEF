@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const Hero = () => {
@@ -66,7 +67,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 1.5 }}
           style={{ marginTop: '5rem' }}
         >
-          <a href="#support" className="btn">Support Their Future</a>
+          <Link to="/donate" className="btn">Support Their Future</Link>
         </motion.div>
       </div>
     </section>

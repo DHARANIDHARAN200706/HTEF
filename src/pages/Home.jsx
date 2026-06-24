@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { BookOpen, CircleDollarSign, UserSearch, Utensils, ArrowRight } from 'lucide-react';
 import ImageSequence from '../components/ImageSequence';
@@ -63,7 +64,7 @@ const Home = () => {
 
       {/* Hero Section */}
       <div style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
-        <motion.div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '120%', zIndex: -1, y: heroBgY }}>
+        <motion.div className="hide-on-mobile" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '120%', zIndex: -1, y: heroBgY }}>
           <ImageSequence 
             style={{ 
               width: '100%', 
@@ -89,11 +90,12 @@ const Home = () => {
               </motion.div>
             </h1>
             <motion.div variants={itemVariants} style={{ marginTop: '2rem' }}>
-              <button className="btn">Support Their Future</button>
+              <Link to="/donate" className="btn">Support Their Future</Link>
             </motion.div>
           </motion.div>
           
           <motion.div 
+            className="hide-on-mobile"
             style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', y: heroTextY }}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 0, scale: 1 }}
@@ -112,9 +114,9 @@ const Home = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="glass-card" 
-          style={{ padding: '1.5rem 2.5rem', background: 'rgba(255, 255, 255, 0.6)', backdropFilter: 'blur(10px)', border: '1px solid rgba(0, 0, 0, 0.05)', borderRadius: '16px', borderLeft: '4px solid var(--color-accent)' }}
+          style={{ padding: '1.5rem', background: 'rgba(255, 255, 255, 0.6)', backdropFilter: 'blur(10px)', border: '1px solid rgba(0, 0, 0, 0.05)', borderRadius: '16px', borderLeft: '4px solid var(--color-accent)' }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+          <div className="responsive-banner" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{ flexShrink: 0, width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(62, 118, 220, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-accent)' }}>
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
             </div>
@@ -132,8 +134,8 @@ const Home = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="glass-card flex justify-between items-center flex-wrap gap-6" 
-          style={{ padding: '2rem 3rem', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)' }}
+          className="glass-card flex justify-between items-center flex-wrap gap-6 responsive-banner" 
+          style={{ padding: '2rem', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)' }}
         >
           <div>
             <p className="text-muted" style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '0.25rem' }}>Organization</p>
@@ -180,7 +182,7 @@ const Home = () => {
             </motion.div>
           </div>
           
-          <div className="challenge-image-col">
+          <div className="challenge-image-col hide-on-mobile">
             <motion.div className="shape-img" style={{ y: useTransform(scrollYProgress, [0, 1], ['0px', '200px']) }}>
               <ImageSequence 
                 folder="Comp 5" 
@@ -210,9 +212,9 @@ const Home = () => {
         </div>
 
         <div style={{ marginTop: '4rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <button className="btn" style={{ padding: '1rem 3rem', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Link to="/donate" className="btn" style={{ padding: '1rem 3rem', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             Be The Difference Today <ArrowRight size={20} />
-          </button>
+          </Link>
           <p className="text-muted" style={{ marginTop: '1rem', fontSize: '0.95rem' }}>Together, we can change their story.</p>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
@@ -6,7 +7,7 @@ const Footer = () => {
       <div className="footer-grid">
         <div>
           <h4 style={{ marginBottom: '1rem' }}>Ready to get started?</h4>
-          <button className="btn btn-outline">Support Us →</button>
+          <Link to="/donate" className="btn btn-outline" style={{ display: 'inline-block' }}>Support Us →</Link>
         </div>
         <div>
           <h5 style={{ marginBottom: '1rem', color: '#000' }}>Organization</h5>

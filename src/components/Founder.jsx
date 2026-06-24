@@ -36,11 +36,11 @@ const Founder = () => {
   ];
 
   return (
-    <div style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+    <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       {team.map((member, index) => (
-        <div key={index} className="glass-card" style={{ padding: '3rem', display: 'flex', gap: '4rem', alignItems: 'center', flexWrap: 'wrap', textAlign: 'left', flexDirection: index % 2 === 1 ? 'row-reverse' : 'row' }}>
+        <div key={index} className="glass-card" style={{ padding: '2rem', display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap', textAlign: 'left', flexDirection: index % 2 === 1 ? 'row-reverse' : 'row' }}>
           <motion.div 
-            style={{ flex: '1', minWidth: '250px', maxWidth: '350px', margin: '0 auto' }}
+            style={{ flex: '1', minWidth: '200px', maxWidth: '250px', margin: '0 auto' }}
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -73,18 +73,18 @@ const Founder = () => {
           </motion.div>
           
           <motion.div 
-            style={{ flex: '2', minWidth: '300px' }}
+            style={{ flex: '2', minWidth: '250px' }}
             initial={{ opacity: 0, x: index % 2 === 1 ? -20 : 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="heading-md" style={{ marginBottom: '0.25rem', fontSize: '2.5rem' }}>{member.name}</h3>
-            <p className="text-accent" style={{ textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.875rem', marginBottom: '1.5rem', fontWeight: 'bold' }}>
+            <h3 className="heading-md" style={{ marginBottom: '0.25rem', fontSize: '2rem' }}>{member.name}</h3>
+            <p className="text-accent" style={{ textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.8rem', marginBottom: '1rem', fontWeight: 'bold' }}>
               {member.role}
             </p>
             
-            <div className="text-muted" style={{ lineHeight: '1.8', fontSize: '1.05rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div className="text-muted" style={{ lineHeight: '1.6', fontSize: '0.95rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
               {member.bio.map((paragraph, pIndex) => (
                 <p key={pIndex}>{paragraph}</p>
               ))}

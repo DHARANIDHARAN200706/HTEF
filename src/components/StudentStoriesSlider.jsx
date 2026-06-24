@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowLeft } from 'lucide-react';
 
@@ -48,7 +49,15 @@ const items = [
 const StudentStoriesSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showDetails, setShowDetails] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef(null);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     let intervalId;
@@ -98,20 +107,22 @@ const StudentStoriesSlider = () => {
                 visible: { transition: { staggerChildren: 0.1 } },
                 exit: { transition: { staggerChildren: 0.05 } }
               }}
-              style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', width: '45%', zIndex: 20 }}
+              style={{ position: 'absolute', left: 0, top: isMobile ? '60%' : '50%', transform: isMobile ? 'none' : 'translateY(-50%)', width: isMobile ? '100%' : '45%', zIndex: 20, textAlign: isMobile ? 'center' : 'left' }}
             >
-              <motion.p variants={textVariants} className="text-accent" style={{ textTransform: 'uppercase', letterSpacing: '4px', fontWeight: 'bold', marginBottom: '1rem', fontSize: '0.875rem' }}>
+              <motion.p variants={textVariants} className="text-accent" style={{ textTransform: 'uppercase', letterSpacing: '4px', fontWeight: 'bold', marginBottom: '0.5rem', fontSize: '0.875rem' }}>
                 {items[currentIndex].type}
               </motion.p>
-              <motion.h2 variants={textVariants} className="heading-xl" style={{ fontSize: 'clamp(3rem, 6vw, 4.5rem)', marginBottom: '0.5rem', lineHeight: '1.05' }}>
+              <motion.h2 variants={textVariants} className="heading-xl" style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', marginBottom: '0.5rem', lineHeight: '1.05' }}>
                 {items[currentIndex].title}
               </motion.h2>
-              <motion.p variants={textVariants} style={{ fontSize: '1.25rem', color: '#fff', marginBottom: '2rem', fontWeight: '500', opacity: 0.9 }}>
+              <motion.p variants={textVariants} style={{ fontSize: '1.25rem', color: '#fff', marginBottom: isMobile ? '1rem' : '2rem', fontWeight: '500', opacity: 0.9 }}>
                 {items[currentIndex].subtitle}
               </motion.p>
-              <motion.p variants={textVariants} className="text-muted text-lg" style={{ lineHeight: '1.8', marginBottom: '2.5rem', maxWidth: '90%' }}>
-                {items[currentIndex].shortDesc}
-              </motion.p>
+              {!isMobile && (
+                <motion.p variants={textVariants} className="text-muted text-lg" style={{ lineHeight: '1.8', marginBottom: '2.5rem', maxWidth: '90%' }}>
+                  {items[currentIndex].shortDesc}
+                </motion.p>
+              )}
               <motion.div variants={textVariants}>
                 <button 
                   className="btn" 
@@ -136,7 +147,7 @@ const StudentStoriesSlider = () => {
                 visible: { transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
                 exit: { transition: { staggerChildren: 0.05 } }
               }}
-              style={{ position: 'absolute', right: 0, top: '50%', transform: 'translateY(-50%)', width: '55%', zIndex: 20, paddingLeft: '4rem' }}
+              style={{ position: 'absolute', right: 0, top: isMobile ? '45%' : '50%', transform: isMobile ? 'none' : 'translateY(-50%)', width: isMobile ? '100%' : '55%', zIndex: 20, paddingLeft: isMobile ? '0' : '4rem', textAlign: isMobile ? 'center' : 'left' }}
             >
               <motion.div variants={textVariants}>
                 <button 
@@ -150,21 +161,21 @@ const StudentStoriesSlider = () => {
                 </button>
               </motion.div>
               
-              <motion.h2 variants={textVariants} className="heading-xl" style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', marginBottom: '0.5rem', lineHeight: '1.1' }}>
+              <motion.h2 variants={textVariants} className="heading-xl" style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', marginBottom: '0.5rem', lineHeight: '1.1' }}>
                 {items[currentIndex].title}
               </motion.h2>
               <motion.p variants={textVariants} className="text-accent" style={{ fontSize: '1.25rem', marginBottom: '2rem', fontWeight: 'bold' }}>
                 {items[currentIndex].subtitle}
               </motion.p>
               
-              <motion.div variants={textVariants} style={{ width: '100px', height: '2px', background: 'var(--color-accent)', marginBottom: '2rem' }}></motion.div>
+              <motion.div variants={textVariants} style={{ width: '100px', height: '2px', background: 'var(--color-accent)', marginBottom: '1.5rem', margin: isMobile ? '0 auto 1.5rem auto' : '0 0 2rem 0' }}></motion.div>
               
-              <motion.p variants={textVariants} className="text-muted text-lg" style={{ lineHeight: '1.9', marginBottom: '3rem' }}>
+              <motion.p variants={textVariants} className="text-muted text-lg" style={{ lineHeight: '1.9', marginBottom: isMobile ? '1.5rem' : '3rem', fontSize: isMobile ? '0.95rem' : '1.125rem', padding: isMobile ? '0 1rem' : '0' }}>
                 {items[currentIndex].description}
               </motion.p>
               
               <motion.div variants={textVariants}>
-                <button className="btn" style={{ padding: '0.9rem 2.5rem', borderRadius: '30px' }}>Support Their Journey</button>
+                <Link to="/donate" className="btn" style={{ padding: '0.8rem 2rem', borderRadius: '30px', display: 'inline-block' }}>Support Their Journey</Link>
               </motion.div>
             </motion.div>
           )}
@@ -176,6 +187,7 @@ const StudentStoriesSlider = () => {
           if (offset === items.length - 1) offset = -1;
 
           let left = '50%';
+          let top = isMobile ? '30%' : '50%';
           let scale = 1;
           let zIndex = 10 - Math.abs(offset);
           let blur = 0;
@@ -184,8 +196,9 @@ const StudentStoriesSlider = () => {
 
           if (showDetails) {
             if (offset === 0) {
-              left = '0%';
-              scale = 1.15;
+              left = isMobile ? '50%' : '0%';
+              top = isMobile ? '20%' : '50%';
+              scale = isMobile ? 0.6 : 1.15;
               rotateY = 5;
             } else {
               left = '100%';
@@ -194,16 +207,17 @@ const StudentStoriesSlider = () => {
           } else {
             if (offset === 0) {
               left = '50%';
-              scale = 1.05;
+              top = isMobile ? '30%' : '50%';
+              scale = isMobile ? 0.75 : 1.05;
               rotateY = 0;
             } else if (offset === 1) {
-              left = '68%'; scale = 0.85; opacity = 0.7; blur = 4; rotateY = -15;
+              left = '68%'; scale = isMobile ? 0.5 : 0.85; opacity = 0.7; blur = 4; rotateY = -15;
             } else if (offset === 2) {
-              left = '82%'; scale = 0.65; opacity = 0.4; blur = 8; rotateY = -25;
+              left = '82%'; scale = isMobile ? 0.4 : 0.65; opacity = 0.4; blur = 8; rotateY = -25;
             } else if (offset === 3) {
-              left = '95%'; scale = 0.45; opacity = 0.15; blur = 12; rotateY = -35;
+              left = '95%'; scale = isMobile ? 0.3 : 0.45; opacity = 0.15; blur = 12; rotateY = -35;
             } else if (offset === -1) {
-              left = '0%'; scale = 1.3; opacity = 0; blur = 0; rotateY = 20;
+              left = '0%'; scale = isMobile ? 0.8 : 1.3; opacity = 0; blur = 0; rotateY = 20;
             } else {
               left = '120%'; scale = 0; opacity = 0;
             }
@@ -212,14 +226,15 @@ const StudentStoriesSlider = () => {
           return (
             <motion.div
               key={index}
-              animate={{ left, scale, opacity, filter: `blur(${blur}px)`, zIndex, rotateY }}
+              animate={{ left, top, scale, opacity, filter: `blur(${blur}px)`, zIndex, rotateY }}
               transition={{ duration: 0.9, ease: [0.25, 1, 0.5, 1] }}
               style={{
                 position: 'absolute',
-                top: '50%',
+                top: top,
                 y: '-50%',
-                width: '450px',
-                height: '600px',
+                x: '-50%',
+                width: isMobile ? '350px' : '450px',
+                height: isMobile ? '450px' : '600px',
                 pointerEvents: offset === 0 ? 'auto' : 'none',
                 perspective: '1000px',
                 transformOrigin: 'center center'
@@ -247,7 +262,7 @@ const StudentStoriesSlider = () => {
             exit={{ opacity: 0, y: 20 }}
             transition={{ delay: 0.2 }}
             className="container" 
-            style={{ position: 'absolute', bottom: '3rem', left: '0', right: '0', zIndex: 20, display: 'flex', justifyContent: 'flex-start' }}
+            style={{ position: 'absolute', bottom: '3rem', left: '0', right: '0', zIndex: 20, display: 'flex', justifyContent: isMobile ? 'center' : 'flex-start' }}
           >
             <div style={{ display: 'flex', gap: '1rem' }}>
               <button 

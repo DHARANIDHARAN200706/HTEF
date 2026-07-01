@@ -30,7 +30,7 @@ const Footer = () => {
           <div className="flex flex-col gap-2">
             <p className="nav-link" style={{ margin: 0 }}>Founder: Dacosta Aheto</p>
             <a href="mailto:helpthemedufoundation2025@gmail.com" className="nav-link">helpthemedufoundation2025@gmail.com</a>
-            <p className="nav-link" style={{ margin: 0 }}>Phone: 0544 382778 / 0243 298208</p>
+            <p className="nav-link" style={{ margin: 0 }}>WhatsApp: +233 544 382778 and Call 📞 +233 243 298208</p>
           </div>
         </div>
       </div>

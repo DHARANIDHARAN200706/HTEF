@@ -65,7 +65,7 @@ const Framework = () => {
               boxShadow: '0 0 30px rgba(212, 175, 55, 0.4)'
             }}
           >
-            <h3 className="text-primary text-center" style={{ fontWeight: 'bold', fontSize: '1.2rem', lineHeight: '1.2' }}>HTEF<br/>Core</h3>
+            <h3 className="text-primary text-center" style={{ fontWeight: 'bold', fontSize: '1.2rem', lineHeight: '1.2' }}>HTEF<br/>Mission</h3>
           </motion.div>
 
           {pillars.map((pillar, index) => {

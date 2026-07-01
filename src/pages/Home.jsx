@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { BookOpen, CircleDollarSign, UserSearch, Utensils, ArrowRight } from 'lucide-react';
@@ -25,6 +25,62 @@ const itemVariants = {
 
 const Home = () => {
   const { scrollYProgress } = useScroll();
+  const [partnerSchool, setPartnerSchool] = useState("Medie Presbyterian Basic School 1");
+  const [otherSchoolsText, setOtherSchoolsText] = useState("More to be added");
+  const [partnerLocation, setPartnerLocation] = useState("Accra, Ghana, West Africa");
+
+  useEffect(() => {
+    const loadSchools = () => {
+      let saved = localStorage.getItem('htef_schools');
+      if (!saved) {
+        const defaultSchools = [
+          { id: 1, name: "Medie Presbyterian Basic School 1", location: "Accra, Ghana", status: "Partner" },
+          { id: 2, name: "Achimota Primary School", location: "Achimota, Ghana", status: "Pending" },
+          { id: 3, name: "Osu Home Junior High", location: "Osu, Ghana", status: "Pending" }
+        ];
+        localStorage.setItem('htef_schools', JSON.stringify(defaultSchools));
+        saved = JSON.stringify(defaultSchools);
+      }
+      try {
+        const schools = JSON.parse(saved);
+        const partnerSchools = schools.filter(s => s.status === "Partner");
+        
+        if (partnerSchools.length > 0) {
+          setPartnerSchool(partnerSchools[0].name);
+          const other = partnerSchools.slice(1);
+          if (other.length > 0) {
+            setOtherSchoolsText(other.map(s => s.name).join(", "));
+          } else {
+            setOtherSchoolsText("More to be added");
+          }
+
+          // Get unique locations of all partner schools
+          const uniqueLocations = [...new Set(partnerSchools.map(s => s.location).filter(Boolean))];
+          if (uniqueLocations.length > 0) {
+            setPartnerLocation(uniqueLocations.join(", "));
+          } else {
+            setPartnerLocation("Accra, Ghana, West Africa");
+          }
+        } else {
+          setPartnerSchool("None");
+          setOtherSchoolsText("More to be added");
+          setPartnerLocation("Accra, Ghana, West Africa");
+        }
+      } catch (e) {
+        console.error("Error parsing schools", e);
+      }
+    };
+
+    loadSchools();
+
+    window.addEventListener('storage', loadSchools);
+    window.addEventListener('htef_schools_updated', loadSchools);
+
+    return () => {
+      window.removeEventListener('storage', loadSchools);
+      window.removeEventListener('htef_schools_updated', loadSchools);
+    };
+  }, []);
   
   // Parallax transforms for various elements
   const heroBgY = useTransform(scrollYProgress, [0, 1], ['0%', '40%']);
@@ -134,8 +190,8 @@ const Home = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="glass-card flex justify-between items-center flex-wrap gap-6 responsive-banner" 
-          style={{ padding: '2rem', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)' }}
+          className="glass-card flex justify-between items-center responsive-banner" 
+          style={{ padding: '2rem', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)', flexWrap: 'wrap', gap: '2rem' }}
         >
           <div>
             <p className="text-muted" style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '0.25rem' }}>Organization</p>
@@ -147,11 +203,15 @@ const Home = () => {
           </div>
           <div>
             <p className="text-muted" style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '0.25rem' }}>Partner School</p>
-            <p style={{ fontWeight: '600', color: 'var(--color-text)' }}>Medie Presbyterian Basic School 1</p>
+            <p style={{ fontWeight: '600', color: 'var(--color-text)' }}>{partnerSchool}</p>
+          </div>
+          <div>
+            <p className="text-muted" style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '0.25rem' }}>Other Schools</p>
+            <p style={{ fontWeight: '600', color: 'var(--color-text)' }}>{otherSchoolsText}</p>
           </div>
           <div>
             <p className="text-muted" style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '0.25rem' }}>Location</p>
-            <p style={{ fontWeight: '600', color: 'var(--color-text)' }}>Accra, Ghana, West Africa</p>
+            <p style={{ fontWeight: '600', color: 'var(--color-text)' }}>{partnerLocation}</p>
           </div>
         </motion.div>
       </section>

@@ -1,23 +1,76 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
+const defaultStudents = [
+  { 
+    id: 1, 
+    name: "Amegago Lawrence", 
+    level: "SHS 2 - Electrical Engineering", 
+    image: "/Amegago Lawrence.png",
+    bio: "Amegago Lawrence is a bright and ambitious student with a passion for technology and a dream of becoming an Electrical Engineer and Inventor. With support from Help Them Educational Foundation, he overcame financial barriers and is now in his second year of Senior High School studying Electrical Engineering. Your support can help him achieve his goals and create innovative solutions that benefit society." 
+  },
+  { 
+    id: 2, 
+    name: "Dorothy Akwei", 
+    level: "Basic 9", 
+    image: "/Dorothy Akwei.png",
+    bio: "Dorothy Akwei is a dedicated 15-year-old Basic 9 student with a passion for English and a dream of becoming a nurse. Despite financial challenges, she remains committed to her education and future goals. With support from Help Them Educational Foundation, Dorothy can stay in school, achieve her ambitions, and make a meaningful impact in healthcare." 
+  }
+];
+
 const Students = () => {
-  const students = [
-    { 
-      id: 1, 
-      name: "Amegago Lawrence", 
-      level: "SHS 2 - Electrical Engineering", 
-      image: "/Amegago Lawrence.png",
-      bio: "Amegago Lawrence is a bright and ambitious student with a passion for technology and a dream of becoming an Electrical Engineer and Inventor. With support from Help Them Educational Foundation, he overcame financial barriers and is now in his second year of Senior High School studying Electrical Engineering. Your support can help him achieve his goals and create innovative solutions that benefit society." 
-    },
-    { 
-      id: 2, 
-      name: "Dorothy Akwei", 
-      level: "Basic 9", 
-      image: "/Dorothy Akwei.png",
-      bio: "Dorothy Akwei is a dedicated 15-year-old Basic 9 student with a passion for English and a dream of becoming a nurse. Despite financial challenges, she remains committed to her education and future goals. With support from Help Them Educational Foundation, Dorothy can stay in school, achieve her ambitions, and make a meaningful impact in healthcare." 
+  const [students, setStudents] = useState(() => {
+    const saved = localStorage.getItem('htef_student_stories');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        const currentStudents = parsed.filter(item => item.type === "Current Student");
+        if (currentStudents.length > 0) {
+          return currentStudents.map(item => ({
+            id: item.id,
+            name: item.title,
+            level: item.subtitle,
+            image: item.image,
+            bio: item.description
+          }));
+        }
+      } catch (e) {
+        console.error(e);
+      }
     }
-  ];
+    return defaultStudents;
+  });
+
+  useEffect(() => {
+    const loadStudents = () => {
+      const saved = localStorage.getItem('htef_student_stories');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          const currentStudents = parsed.filter(item => item.type === "Current Student");
+          if (currentStudents.length > 0) {
+            setStudents(currentStudents.map(item => ({
+              id: item.id,
+              name: item.title,
+              level: item.subtitle,
+              image: item.image,
+              bio: item.description
+            })));
+          } else {
+            setStudents([]);
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    };
+    window.addEventListener('storage', loadStudents);
+    window.addEventListener('htef_stories_updated', loadStudents);
+    return () => {
+      window.removeEventListener('storage', loadStudents);
+      window.removeEventListener('htef_stories_updated', loadStudents);
+    };
+  }, []);
 
   return (
     <section className="container section-padding" style={{ paddingTop: '0' }}>

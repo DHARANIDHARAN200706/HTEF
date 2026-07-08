@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowLeft } from 'lucide-react';
 
-const items = [
+const defaultItems = [
   {
+    id: 1,
     type: "Current Student",
     title: "Amegago Lawrence",
     subtitle: "SHS 2 - Electrical Engineering",
@@ -13,6 +14,7 @@ const items = [
     image: "/Amegago Lawrence.png"
   },
   {
+    id: 2,
     type: "Current Student",
     title: "Dorothy Akwei",
     subtitle: "Basic 9",
@@ -21,6 +23,7 @@ const items = [
     image: "/Dorothy Akwei.png"
   },
   {
+    id: 3,
     type: "Success Story",
     title: "Felicia Ayonda",
     subtitle: "Thriving Professional",
@@ -29,6 +32,7 @@ const items = [
     image: "/Felicia Ayonda.png"
   },
   {
+    id: 4,
     type: "Testimony",
     title: "Doku Ebenezer",
     subtitle: "Senior High School",
@@ -37,6 +41,7 @@ const items = [
     image: "/Doku Ebenezer.png"
   },
   {
+    id: 5,
     type: "Testimony",
     title: "Collins Owusu",
     subtitle: "Award-winning C.E.O.",
@@ -47,10 +52,44 @@ const items = [
 ];
 
 const StudentStoriesSlider = () => {
+  const [items, setItems] = useState(() => {
+    const saved = localStorage.getItem('htef_student_stories');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    return defaultItems;
+  });
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showDetails, setShowDetails] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef(null);
+
+  useEffect(() => {
+    const loadStories = () => {
+      let saved = localStorage.getItem('htef_student_stories');
+      if (!saved) {
+        localStorage.setItem('htef_student_stories', JSON.stringify(defaultItems));
+        saved = JSON.stringify(defaultItems);
+      }
+      try {
+        setItems(JSON.parse(saved));
+      } catch (e) {
+        console.error("Error loading student stories", e);
+      }
+    };
+    
+    loadStories();
+    window.addEventListener('storage', loadStories);
+    window.addEventListener('htef_stories_updated', loadStories);
+    return () => {
+      window.removeEventListener('storage', loadStories);
+      window.removeEventListener('htef_stories_updated', loadStories);
+    };
+  }, []);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -83,6 +122,14 @@ const StudentStoriesSlider = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 1, 0.5, 1] } },
     exit: { opacity: 0, y: -40, transition: { duration: 0.3 } }
   };
+
+  if (!items || items.length === 0) {
+    return (
+      <section style={{ position: 'relative', width: '100%', minHeight: '50vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg)' }}>
+        <p className="text-muted">No student stories available.</p>
+      </section>
+    );
+  }
 
   return (
     <section style={{ position: 'relative', width: '100%', minHeight: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', padding: '2rem 0', background: 'var(--color-bg)' }}>

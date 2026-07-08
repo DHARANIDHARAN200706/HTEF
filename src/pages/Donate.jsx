@@ -65,7 +65,7 @@ Please let me know the next steps for completing this donation.`;
           className="clean-card"
         >
           <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-            <Heart size={48} color="#FF6B6B" style={{ margin: '0 auto 1rem auto' }} />
+            <Heart size={48} color="var(--color-accent)" style={{ margin: '0 auto 1rem auto' }} />
             <h1 className="heading-lg">Donate Now</h1>
             <p className="text-lg">Your support helps us make a real impact.</p>
           </div>
@@ -139,7 +139,7 @@ Please let me know the next steps for completing this donation.`;
               </div>
 
               {status === 'error' && (
-                <p style={{ color: '#FF6B6B', textAlign: 'center', fontWeight: '500' }}>There was an error submitting your form. Please try again.</p>
+                <p style={{ color: '#EF4444', textAlign: 'center', fontWeight: '500' }}>There was an error submitting your form. Please try again.</p>
               )}
 
               <button 

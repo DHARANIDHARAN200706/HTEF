@@ -227,7 +227,7 @@ const Home = () => {
         <div className="challenge-container">
           <div className="challenge-col">
             <motion.div whileHover={{ scale: 1.05 }} className="clean-card text-center">
-              <div className="challenge-card-icon" style={{ background: 'rgba(255, 107, 107, 0.1)', color: '#FF6B6B' }}>
+              <div className="challenge-card-icon" style={{ background: 'rgba(37, 99, 235, 0.1)', color: '#2563EB' }}>
                 <Utensils size={28} />
               </div>
               <h3 className="heading-md" style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Severe Hunger</h3>
@@ -262,7 +262,7 @@ const Home = () => {
               <p className="text-muted" style={{ fontSize: '0.9rem' }}>Insufficient learning materials and support.</p>
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} className="clean-card text-center">
-              <div className="challenge-card-icon" style={{ background: 'rgba(255, 142, 83, 0.1)', color: '#FF8E53' }}>
+              <div className="challenge-card-icon" style={{ background: 'rgba(14, 165, 233, 0.1)', color: '#0EA5E9' }}>
                 <CircleDollarSign size={28} />
               </div>
               <h3 className="heading-md" style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Financial Hardship</h3>

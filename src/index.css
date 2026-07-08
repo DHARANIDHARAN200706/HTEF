@@ -7,6 +7,14 @@
   --color-bg-base: #ffffff;
   --color-bg-surface: #ffffff;
   
+  /* Blue Accent Theme Variables */
+  --color-accent: #2563EB;
+  --color-accent-secondary: #0EA5E9;
+  --color-accent-gradient: linear-gradient(135deg, var(--color-accent), var(--color-accent-secondary));
+  --color-accent-glow: rgba(37, 99, 235, 0.3);
+  --color-accent-glow-hover: rgba(37, 99, 235, 0.4);
+  --color-accent-light: rgba(37, 99, 235, 0.1);
+  
   --font-sans: 'Plus Jakarta Sans', sans-serif;
 }
 
@@ -65,11 +73,11 @@ a {
 
 /* Typography */
 .text-accent {
-  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+  background: var(--color-accent-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  color: #FF6B6B;
+  color: var(--color-accent);
 }
 
 .heading-xl {
@@ -103,17 +111,17 @@ a {
   font-size: 0.95rem;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+  background: var(--color-accent-gradient);
   border: none;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  box-shadow: 0 4px 15px var(--color-accent-glow);
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+  box-shadow: 0 6px 20px var(--color-accent-glow-hover);
 }
 
 .btn-outline {
@@ -371,8 +379,8 @@ a {
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #FF6B6B;
-  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
   background-color: #ffffff;
 }
 
